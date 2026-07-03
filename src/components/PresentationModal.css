@@ -1,0 +1,109 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(10, 63, 58, 0.7); /* Fondo verde oscuro semitransparente */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000; /* Mayor que el botón flotante de WhatsApp (9999) */
+  backdrop-filter: blur(4px);
+  animation: fadeInModal 0.3s ease;
+}
+
+.modal-window {
+  width: 90%;
+  max-width: 700px;
+  background-color: var(--color-secondary);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  animation: scaleInModal 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Techo del modal (Header) */
+.modal-header {
+  background-color: var(--color-primary);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.modal-title {
+  color: var(--color-secondary);
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: center;
+  margin: 0;
+}
+
+/* Botón de cerrar con círculo claro y X verde */
+.modal-close-btn {
+  position: absolute;
+  right: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.modal-close-btn:hover {
+  transform: scale(1.1);
+}
+
+.modal-close-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.modal-close-btn:hover .modal-close-circle {
+  background-color: var(--color-white);
+}
+
+.modal-close-x {
+  color: var(--color-primary);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-top: -2px; /* Ajuste óptico vertical */
+}
+
+/* Cuerpo del modal */
+.modal-body {
+  padding: 0;
+  width: 100%;
+}
+
+.video-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 9; /* Relación de aspecto estándar de video */
+  background-color: var(--color-secondary);
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleInModal {
+  from { transform: scale(0.9) translateY(10px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}

@@ -1,0 +1,548 @@
+.products {
+  padding: 120px 0;
+  background-color: var(--color-white);
+}
+
+.products-subtitle {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 40px auto;
+  font-size: 1.15rem;
+  opacity: 0.7;
+  color: var(--color-primary);
+  line-height: 1.5;
+}
+
+/* ============================
+   View Toggle (Tabs)
+   ============================ */
+.view-toggle-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 55px;
+}
+
+.view-toggle {
+  display: inline-flex;
+  border: 1.5px solid rgba(10, 63, 58, 0.15);
+  border-radius: 50px;
+  padding: 5px;
+  gap: 4px;
+  background-color: rgba(10, 63, 58, 0.03);
+}
+
+.view-toggle-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--color-primary);
+  opacity: 0.5;
+  padding: 10px 28px;
+  border-radius: 50px;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.view-toggle-btn.active {
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+  opacity: 1;
+  box-shadow: 0 4px 16px rgba(10, 63, 58, 0.2);
+}
+
+.view-toggle-btn:not(.active):hover {
+  opacity: 0.8;
+}
+
+/* ============================
+   Product Cards (Equipos)
+   ============================ */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.product-card {
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.product-img-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(10, 63, 58, 0.04);
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Scent Description overlay on Hover */
+.product-hover-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(10, 63, 58, 0.93);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+  opacity: 0;
+  z-index: 2;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.product-hover-desc {
+  color: var(--color-secondary);
+  text-align: center;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  font-weight: 400;
+  transform: translateY(20px);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-card.clickable {
+  cursor: pointer;
+}
+
+.product-click-hint {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--color-primary);
+  background-color: var(--color-secondary);
+  border-radius: 4px;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hover effects */
+.product-card:hover .product-img {
+  transform: scale(1.08);
+}
+
+.product-card:hover .product-hover-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.product-card:hover .product-hover-desc {
+  transform: translateY(0);
+}
+
+.product-card:hover .product-click-hint {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.1s;
+}
+
+.product-click-hint:hover {
+  background-color: var(--color-white);
+  transform: scale(1.05);
+}
+
+.product-info {
+  padding: 20px 4px 0 4px;
+  text-align: left;
+}
+
+.product-type {
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  letter-spacing: 2px;
+  opacity: 0.6;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.product-name {
+  font-size: 1.4rem;
+  margin: 0;
+  color: var(--color-primary);
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+/* ============================
+   Fade In Animation
+   ============================ */
+.fade-in-fast {
+  animation: fadeInFast 0.45s ease-out;
+}
+
+@keyframes fadeInFast {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================
+   Aroma Philosophy Banner
+   ============================ */
+.aroma-philosophy {
+  text-align: center;
+  margin-bottom: 55px;
+  padding: 32px 40px;
+  background: linear-gradient(135deg, rgba(10, 63, 58, 0.03) 0%, rgba(241, 218, 192, 0.25) 100%);
+  border: 1px solid rgba(10, 63, 58, 0.08);
+  border-radius: 12px;
+}
+
+.aroma-philosophy-label {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--color-primary);
+  opacity: 0.5;
+  margin-bottom: 12px;
+}
+
+.aroma-philosophy-quote {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  line-height: 1.55;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+/* ============================
+   Aroma Experience Grid
+   ============================ */
+.aroma-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.aroma-card {
+  background: var(--color-white);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(10, 63, 58, 0.07);
+  box-shadow: 0 6px 25px rgba(10, 63, 58, 0.05);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.aroma-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 50px rgba(10, 63, 58, 0.1);
+}
+
+.aroma-img-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.aroma-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aroma-card:hover .aroma-img {
+  transform: scale(1.06);
+}
+
+.aroma-img-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 30px 20px 20px;
+  background: linear-gradient(to top, rgba(10, 63, 58, 0.82) 0%, transparent 100%);
+  display: flex;
+  align-items: flex-end;
+}
+
+.aroma-keyword {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  line-height: 1;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.aroma-card-body {
+  padding: 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.aroma-accent-bar {
+  width: 32px;
+  height: 3px;
+  border-radius: 2px;
+  opacity: 0.8;
+}
+
+.aroma-tagline {
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent, var(--color-primary));
+  opacity: 0.85;
+}
+
+.aroma-description {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--color-primary);
+  opacity: 0.85;
+  margin: 0;
+  flex: 1;
+}
+
+.aroma-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(10, 63, 58, 0.07);
+  border-bottom: 1px solid rgba(10, 63, 58, 0.07);
+}
+
+.aroma-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.aroma-meta-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--color-primary);
+  opacity: 0.45;
+}
+
+.aroma-meta-value {
+  font-size: 0.88rem;
+  color: var(--color-primary);
+  line-height: 1.4;
+}
+
+.aroma-quote-btn {
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 12px 18px;
+  border-radius: 5px;
+  border: 1.5px solid var(--accent, var(--color-primary));
+  color: var(--accent, var(--color-primary));
+  transition: all 0.3s ease;
+  margin-top: 4px;
+}
+
+.aroma-quote-btn:hover {
+  background-color: var(--accent, var(--color-primary));
+  color: var(--color-white);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* ============================
+   Aroma Modal Styles
+   ============================ */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(10, 63, 58, 0.5);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeInBackdrop 0.3s ease-out;
+}
+
+@keyframes fadeInBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  padding: 40px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 520px;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(10, 63, 58, 0.2);
+  border: 1px solid rgba(10, 63, 58, 0.1);
+  animation: slideUpModal 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUpModal {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 2.2rem;
+  cursor: pointer;
+  color: var(--color-primary);
+  line-height: 1;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.modal-close:hover {
+  opacity: 1;
+}
+
+.modal-aroma-keyword {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.modal-title {
+  font-size: 1.6rem;
+  margin-bottom: 15px;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  letter-spacing: -0.5px;
+}
+
+.modal-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  color: var(--color-primary);
+  opacity: 0.9;
+}
+
+.modal-details {
+  background-color: rgba(10, 63, 58, 0.05);
+  border: 1px solid rgba(10, 63, 58, 0.08);
+  padding: 18px;
+  border-radius: 6px;
+  margin: 20px 0 30px 0;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--color-primary);
+}
+
+.modal-action-btn {
+  width: 100%;
+  padding: 15px;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 4px;
+}
+
+/* ============================
+   Responsive
+   ============================ */
+@media (max-width: 1100px) {
+  .aroma-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .products {
+    padding: 90px 0;
+  }
+  
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .products {
+    padding: 70px 0;
+  }
+  
+  .products-subtitle {
+    margin-bottom: 30px;
+    font-size: 1rem;
+  }
+  
+  .products-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    max-width: 450px;
+    margin: 0 auto;
+  }
+  
+  .product-img-wrapper {
+    aspect-ratio: 4 / 5;
+  }
+
+  .aroma-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .aroma-philosophy {
+    padding: 22px 20px;
+  }
+
+  .aroma-philosophy-quote {
+    font-size: 1.05rem;
+  }
+
+  .view-toggle-btn {
+    font-size: 0.78rem;
+    padding: 9px 18px;
+    letter-spacing: 0.8px;
+  }
+}

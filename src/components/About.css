@@ -1,0 +1,91 @@
+.about {
+  padding: 100px 0;
+  background-image: url('/multimedia/logo2.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 800px;
+  background-blend-mode: soft-light;
+  position: relative;
+}
+
+/* Semi-transparent overlay to ensure text readability over the big background watermark */
+.about::before {
+  content: '';
+  position: absolute;
+  top: 0; left:0; right:0; bottom:0;
+  background-color: rgba(241, 218, 192, 0.94); /* Very transparent cream overlay */
+}
+
+.about-container {
+  position: relative;
+  z-index: 1;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.storytelling {
+  max-width: 800px;
+  margin: 0 auto 80px auto;
+  text-align: center;
+}
+
+.about-text {
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+  font-weight: 500;
+}
+
+.about-text:first-of-type {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  font-style: italic;
+}
+
+.essence {
+  margin-top: 60px;
+}
+
+.essence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.essence-card {
+  padding: 30px;
+  border: 1px solid rgba(10, 63, 58, 0.15);
+  border-radius: 4px;
+  text-align: center;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(5px);
+}
+
+.essence-card:hover {
+  transform: translateY(-5px);
+  background: var(--color-primary);
+}
+
+.essence-card:hover .essence-name,
+.essence-card:hover .essence-desc {
+  color: var(--color-secondary);
+}
+
+.essence-name {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.essence-desc {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}

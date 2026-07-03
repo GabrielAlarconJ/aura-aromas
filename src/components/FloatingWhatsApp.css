@@ -1,0 +1,74 @@
+.floating-whatsapp {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background-color: var(--color-secondary); /* Tono claro: Beige/Cream */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px; /* Forma cuadrada profesional ligeramente redondeada */
+  box-shadow: 0 4px 15px rgba(10, 63, 58, 0.2);
+  z-index: 9999;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(10, 63, 58, 0.1);
+}
+
+.floating-whatsapp:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(10, 63, 58, 0.35);
+  background-color: var(--color-white);
+}
+
+.whatsapp-icon {
+  width: 32px;
+  height: 32px;
+  fill: var(--color-primary); /* Color verde oscuro de Aura Aromas */
+}
+
+/* Tooltip animation: slides up on hover, slides down on leave */
+.whatsapp-tooltip {
+  position: absolute;
+  bottom: 70px;
+  right: 0;
+  color: #ffffff; /* Usamos blanco para que la inversión de diferencia sea óptima */
+  mix-blend-mode: difference;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+              transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+              visibility 0.3s;
+}
+
+.floating-whatsapp:hover .whatsapp-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .floating-whatsapp {
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+  }
+  
+  .whatsapp-icon {
+    width: 26px;
+    height: 26px;
+  }
+  
+  .whatsapp-tooltip {
+    bottom: 60px;
+    font-size: 0.85rem;
+  }
+}
